@@ -93,24 +93,36 @@ export default function App() {
 
   const renderSidebarContent = () => (
     <div className="flex flex-col h-full">
-      <div className="px-4 py-4 border-b border-[var(--border-subtle)] flex items-center justify-between gap-2">
-        <div className="flex items-center gap-2.5 min-w-0">
-          <div className="w-8 h-8 rounded-lg bg-emerald-500/15 border border-emerald-500/35 flex items-center justify-center text-emerald-400 shrink-0">
-            <ShoppingBag className="w-4 h-4" />
+      <div className="px-4 py-4 border-b border-[var(--border-subtle)] space-y-2.5">
+        <div className="flex items-center justify-between gap-2">
+          <div className="flex items-center gap-2.5 min-w-0">
+            <div className="w-8 h-8 rounded-lg bg-gradient-to-br from-violet-500 to-indigo-600 shadow-lg shadow-violet-500/25 ring-1 ring-white/15 flex items-center justify-center text-white shrink-0">
+              <ShoppingBag className="w-4 h-4" />
+            </div>
+            <div className="min-w-0">
+              <div className="text-[10px] font-bold uppercase tracking-[0.16em] text-violet-600 dark:text-violet-400">
+                AI COMMERCE
+              </div>
+              <div className="text-sm font-semibold tracking-tight leading-tight truncate">
+                Open Shopping Agent
+              </div>
+            </div>
           </div>
-          <div className="min-w-0">
-            <div className="text-sm font-semibold tracking-tight truncate">Open Shopping Agent</div>
-            <div className="text-[11px] text-[var(--text-muted)] truncate">{brandName}</div>
-          </div>
+          <button
+            type="button"
+            onClick={() => setMobileMenuOpen(false)}
+            className="lg:hidden text-[var(--text-muted)] p-1"
+            aria-label="Close navigation"
+          >
+            <X className="w-5 h-5" />
+          </button>
         </div>
-        <button
-          type="button"
-          onClick={() => setMobileMenuOpen(false)}
-          className="lg:hidden text-[var(--text-muted)] p-1"
-          aria-label="Close navigation"
-        >
-          <X className="w-5 h-5" />
-        </button>
+        <div className="flex items-center justify-between gap-2">
+          <span className="text-xs text-[var(--text-muted)] truncate">{brandName}</span>
+          <span className="inline-flex items-center px-2 py-0.5 rounded-full text-[9px] font-semibold uppercase tracking-wider bg-violet-500/15 text-violet-700 dark:text-violet-300 ring-1 ring-violet-500/25 shrink-0">
+            $0/MO OPEN SOURCE
+          </span>
+        </div>
       </div>
 
       {health?.is_demo_data && (
@@ -141,10 +153,10 @@ export default function App() {
                 setActiveTab(item.id);
                 setMobileMenuOpen(false);
               }}
-              className={`w-full flex items-center justify-between gap-2.5 px-3 py-2 rounded-lg text-sm font-medium transition-colors ${
+              className={`w-full flex items-center justify-between gap-2.5 px-3 py-2 rounded-lg text-sm font-medium transition-all duration-150 ${
                 active
-                  ? 'bg-emerald-500/15 text-emerald-400 border border-emerald-500/30'
-                  : 'text-[var(--text-muted)] hover:text-[var(--text-primary)] hover:bg-[var(--bg-elevated)] border border-transparent'
+                  ? 'bg-gradient-to-r from-violet-500/20 to-indigo-500/10 text-violet-700 dark:text-violet-300 ring-1 ring-violet-500/30'
+                  : 'text-[var(--text-muted)] hover:text-[var(--text-primary)] hover:bg-[var(--bg-elevated)]'
               }`}
             >
               <span className="flex items-center gap-2.5 truncate">
@@ -175,11 +187,11 @@ export default function App() {
           href="https://ai-commerce-community.up.railway.app"
           target="_blank"
           rel="noreferrer"
-          className="block rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-elevated)] px-3 py-2 text-[11px] hover:border-emerald-500/50 transition-colors"
+          className="block rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-elevated)] px-3 py-2 text-[11px] hover:border-violet-500/45 transition-colors"
         >
           <div className="font-semibold text-[var(--text-primary)] flex items-center justify-between">
             <span>Built for the AI Commerce Community</span>
-            <ExternalLink className="w-3 h-3 text-emerald-400 shrink-0 ml-1" />
+            <ExternalLink className="w-3 h-3 text-violet-600 dark:text-violet-400 shrink-0 ml-1" />
           </div>
           <div className="text-[var(--text-muted)] mt-0.5">Free self-hosted DTC AI tools</div>
         </a>
@@ -190,12 +202,12 @@ export default function App() {
   return (
     <div className="min-h-screen flex flex-col lg:flex-row">
       {/* Desktop Sidebar */}
-      <aside className="hidden lg:block w-64 shrink-0 border-r border-[var(--border-subtle)] bg-[var(--bg-surface)] sticky top-0 h-screen">
+      <aside className="hidden lg:block w-64 shrink-0 border-r border-[var(--border-subtle)] bg-[var(--bg-surface)]/95 backdrop-blur-xl sticky top-0 h-screen">
         {renderSidebarContent()}
       </aside>
 
       {/* Mobile Top Bar */}
-      <header className="lg:hidden sticky top-0 z-40 bg-[var(--bg-surface)] border-b border-[var(--border-subtle)] px-4 py-3 flex items-center justify-between gap-2">
+      <header className="lg:hidden sticky top-0 z-40 bg-[var(--bg-surface)]/95 backdrop-blur-xl border-b border-[var(--border-subtle)] px-4 py-3 flex items-center justify-between gap-2">
         <div className="flex items-center gap-2.5 min-w-0">
           <button
             type="button"

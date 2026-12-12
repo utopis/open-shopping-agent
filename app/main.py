@@ -1201,9 +1201,10 @@ if (WEB_DIST / "assets").exists():
 def serve_spa(full_path: str):
     if full_path.startswith("api/"):
         raise HTTPException(status_code=404, detail="API endpoint not found.")
-    candidate = WEB_DIST / full_path
-    if full_path and candidate.is_file():
-        return FileResponse(candidate)
+    if full_path:
+        candidate = (WEB_DIST / full_path).resolve()
+        if candidate.is_relative_to(WEB_DIST.resolve()) and candidate.is_file():
+            return FileResponse(candidate)
     index_file = WEB_DIST / "index.html"
     if index_file.is_file():
         return FileResponse(index_file)
